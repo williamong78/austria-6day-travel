@@ -1117,14 +1117,14 @@
       const nodes = [
         { route: 'day-1', label: '① 哈尔施塔特 (2/13–15)', sub: 'Heritage Hotel · 2晚', lat: 47.5621, lng: 13.6493, dx: 0, dy: 28, anchor: 'middle' },
         { route: 'day-3', label: '② 萨尔茨堡 (2/15–17)', sub: 'Hotel Elefant · 2晚', lat: 47.8000, lng: 13.0445, dx: -16, dy: -22, anchor: 'end' },
-        { route: 'day-5', label: '梅尔克修道院', sub: '2/17 顺停', lat: 48.2283, lng: 15.3314, dx: 0, dy: -26, anchor: 'middle', small: true },
-        { route: 'day-6', label: '③ 维也纳 (2/17–20)', sub: 'Hotel Atlanta · 3晚', lat: 48.2082, lng: 16.3738, dx: 16, dy: -16, anchor: 'start' }
+        { route: 'day-5', label: '梅尔克修道院', sub: '2/17 顺停', lat: 48.2283, lng: 15.3314, dx: 0, dy: -32, anchor: 'middle', small: true },
+        { route: 'day-6', label: '③ 维也纳 (2/17–20)', sub: 'Hotel Atlanta · 3晚', lat: 48.2082, lng: 16.3738, dx: 18, dy: -24, anchor: 'start' }
       ];
 
       const routePairs = [
-        [nodes[0], nodes[1], '1h15m', -34, -8],
-        [nodes[1], nodes[2], '2h', -16, -24],
-        [nodes[2], nodes[3], '1h', 0, 22]
+        [nodes[0], nodes[1], '1h15m', -48, 22],
+        [nodes[1], nodes[2], '2h', -10, -24],
+        [nodes[2], nodes[3], '1h', 0, 26]
       ];
       const railPaths = routePairs.map(([a, b, dur, ox, oy]) => {
         const [x1, y1] = proj(a.lat, a.lng);
@@ -1137,7 +1137,7 @@
           <path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"
             fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" class="route-dash" opacity="0.92"/>
           <g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)})" class="map-label-pill">
-            <rect x="-26" y="-10" width="52" height="20" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+            <rect x="-30" y="-10" width="60" height="20" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
             <text y="4" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-family="ui-monospace, monospace">${dur}</text>
           </g>
         `;
