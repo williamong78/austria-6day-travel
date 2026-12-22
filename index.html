@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>奥地利 8 日冬韵之旅 · 2027年2月13日–20日</title>
+  <title>奥地利 8 日冬韵之旅 · 2027/2/13–20（含机酒与火车时刻）</title>
   <meta name="description" content="2027年2月13日–20日奥地利 8 天 7 晚行程攻略，配合已预订的哈尔施塔特 Heritage Hotel、萨尔茨堡 Hotel Elefant 与维也纳 Hotel Atlanta，含每日互动地图、2月雪季天气与预算表。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23274152'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='bold'%3EAT%3C/text%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -173,8 +173,9 @@
             </select>
             <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="货币切换">
               <button type="button" data-currency="EUR" class="curr-btn px-2 py-1 rounded-md font-medium transition-colors">EUR</button>
-              <button type="button" data-currency="CNY" class="curr-btn px-2 py-1 rounded-md font-medium transition-colors">CNY</button>
               <button type="button" data-currency="MYR" class="curr-btn px-2 py-1 rounded-md font-medium transition-colors">MYR</button>
+              <button type="button" data-currency="SGD" class="curr-btn px-2 py-1 rounded-md font-medium transition-colors">SGD</button>
+              <button type="button" data-currency="CNY" class="curr-btn px-2 py-1 rounded-md font-medium transition-colors">CNY</button>
             </div>
           </div>
 
@@ -198,8 +199,9 @@
         </select>
         <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs">
           <button type="button" data-currency="EUR" class="curr-btn px-2 py-1 rounded-md font-medium">EUR</button>
-          <button type="button" data-currency="CNY" class="curr-btn px-2 py-1 rounded-md font-medium">CNY</button>
           <button type="button" data-currency="MYR" class="curr-btn px-2 py-1 rounded-md font-medium">MYR</button>
+          <button type="button" data-currency="SGD" class="curr-btn px-2 py-1 rounded-md font-medium">SGD</button>
+          <button type="button" data-currency="CNY" class="curr-btn px-2 py-1 rounded-md font-medium">CNY</button>
         </div>
       </div>
 
@@ -227,7 +229,7 @@
         <span class="font-medium text-[var(--foreground)]">奥地利 8 日冬韵之旅（2027年2月13日–20日）</span> · 哈尔施塔特 → 萨尔茨堡 → 维也纳
       </div>
       <div>
-        隐私说明：已隐藏预订编码与入住人姓名 · 天气为历史同期均值参考 · 汇率 1 EUR ≈ 7.85 CNY ≈ 4.78 MYR
+        隐私说明：已隐藏预订编码与入住人姓名 · 天气为历史同期均值参考 · 汇率参考(2026/12)：1 EUR ≈ 4.48 MYR ≈ 1.39 SGD ≈ 7.17 CNY · 机票与酒店均已按实际原币录入
       </div>
     </div>
   </footer>
@@ -262,6 +264,15 @@
     };
 
     // ==================== CONFIRMED HOTEL BOOKINGS (NO CODES / NAMES FOR PRIVACY) ====================
+    const FLIGHTS = {
+      airline: 'Scoot 酷航（3 名大人往返 · 含 Bundles 选座/行李与税费）',
+      paidOriginal: 'SGD 4,319.81',
+      totalEur: 4319.81 / 1.39, // ≈ €3,107.78
+      breakdown: '3×票价 S$2,385 + Bundles S$1,444.50 + 其他 S$92.99 + 税费 S$397.32',
+      outbound: { code: 'TR 60 (B787-8)', date: '2/13（六）', dep: '02:45 SIN T1', arr: '08:30 VIE T3', dur: '12h 45m' },
+      inbound:  { code: 'TR 61 (B787-8)', date: '2/20（六）', dep: '10:00 VIE T3', arr: '04:40 (+1) SIN T1', dur: '11h 40m' }
+    };
+
     const BOOKINGS = [
       {
         id: 'heritage',
@@ -269,11 +280,13 @@
         city: '哈尔施塔特',
         dates: '2月13日（六）15:00 – 2月15日（一）11:00',
         nights: 2,
-        room: '1 × Superior Twin Lake View（2 名大人）',
+        room: '1 × Superior Twin Lake View（订单显示 2 人）',
         addr: 'Landungsplatz 101, 4830 Hallstatt',
         lat: 47.5630, lng: 13.6490,
         route: 'day-1',
-        tip: '主楼 Kainz 紧邻渡轮码头，含桑拿室与湖景餐厅；若自驾停 P1 停车场，09:00–19:00 每半小时有接驳车。城市税现场另付（约 €3/人/晚）。'
+        paidOriginal: 'RM 2,764.50',
+        paidEur: 2764.50 / 4.48, // ≈ €617.08
+        tip: '主楼 Kainz 紧邻渡轮码头，含桑拿室与湖景餐厅；城市税现场另付（约 €3/人/晚）。注意：订单标示 2 人，若 3 位同行请提前联系酒店确认加床或人数。'
       },
       {
         id: 'elefant',
@@ -281,11 +294,13 @@
         city: '萨尔茨堡',
         dates: '2月15日（一）– 2月17日（三）',
         nights: 2,
-        room: '1 × Comfort Double Room（2 名大人）',
+        room: '1 × Comfort Double Room（订单显示 2 人）',
         addr: 'Getreidegasse 1, 5020 Salzburg',
         lat: 47.7998, lng: 13.0445,
         route: 'day-3',
-        tip: '紧邻莫扎特出生地（步行仅 55 米）！重要提示：办理入住前台位于 60 米外的总店 Sigmund-Haffner-Gasse 4（步行街内不可通车）。'
+        paidOriginal: 'EUR 334.00',
+        paidEur: 334.00,
+        tip: '距莫扎特出生地仅 55 米！入住前台在 60 米外总店 Sigmund-Haffner-Gasse 4。注意：订单标示 2 人，若 3 位同行请提前联系酒店确认入住规定。'
       },
       {
         id: 'atlanta',
@@ -297,19 +312,32 @@
         addr: 'Währinger Straße 33–35, 1090 Wien',
         lat: 48.2202, lng: 16.3547,
         route: 'day-5',
-        tip: '位于第 9 区 Alsergrund，距感恩教堂、弗洛伊德故居及 U2 Schottentor 地铁站步行约 8–10 分钟；门口即有 37/38/40/41/42 电车站直达环城大道。'
+        paidOriginal: 'RM 1,284.86',
+        paidEur: 1284.86 / 4.48, // ≈ €286.80
+        tip: '第 9 区 Alsergrund，近感恩教堂、弗洛伊德故居与 U2 Schottentor 站。重要提醒：回程 TR 61 为 2/20 早上 10:00 起飞，请提前与前台沟通 06:30 早退房。'
       }
+    ];
+
+    const TRAIN_LEGS = [
+      { day: 1, date: '2/13 六', route: '维也纳机场 VIE → Hallstatt Bahnhof', detail: 'ÖBB RJX/IC + R70/REX70（1–2 次换乘）+ 渡轮 8m', sampleTimes: '推荐 10:02 → 13:55 或 11:34 → 15:47', dur: '约 3h55m–4h15m', fare: '早鸟 €20–35 / 常价 €47–65（+渡轮 €3.50）' },
+      { day: 2, date: '2/14 日', route: 'Hallstatt ↔ Bad Ischl（可选温泉/甜品）', detail: 'ÖBB REX/R70 直达（每 1–2 小时一班）', sampleTimes: '首班 05:50 · 末班约 18:48', dur: '单程 26 分钟', fare: '单程 €8–9 / 往返约 €17（+渡轮 €7）' },
+      { day: 3, date: '2/15 一', route: 'Hallstatt Bahnhof → Salzburg Hbf', detail: 'REX70 至 Attnang-Puchheim 换 RJX / WESTbahn', sampleTimes: '11:00 退房后接 11:32 或 12:32 班次', dur: '约 2h20m–2h35m', fare: '约 €25–35 / 人（+渡轮 €3.50）' },
+      { day: 5, date: '2/17 三', route: 'Salzburg Hbf → Melk → Wien Hbf', detail: '途中经 Amstetten 换 REX 逛梅尔克，再经 St. Pölten 抵维也纳', sampleTimes: '如 09:08 → 11:40(Melk) · 14:15 → 15:20(Wien)', dur: '2h32m + 1h05m', fare: '两段约 €40–78（直达不歇 Melk 仅 €14–45 / 2h25m）' },
+      { day: 6, date: '2/18 四', route: '维也纳市区全线（D5–D7 通用）', detail: '7-Tage-Wien 7日电子通票（U-Bahn/电车/巴士）', sampleTimes: '全天每 3–8 分钟一班', dur: '10–25 分钟/趟', fare: '数字票 €25.20 / 纸票 €28.90（2026 新票价）' },
+      { day: 8, date: '2/20 六', route: 'Hotel Atlanta → 维也纳机场 VIE', detail: '电车/U2→Wien Mitte 换 S7 城铁（或 CAT 16m €14.90）', sampleTimes: '06:30 出发 → 07:15 抵 T3（赶 10:00 TR 61）', dur: '约 35–42 分钟', fare: 'S7 单票 €5.50（有市内票补 €2.30–2.50）' }
     ];
 
     // ==================== CURRENCY & SETTINGS ====================
     const CURRENCIES = {
       EUR: { symbol: '€', rate: 1, label: '欧元' },
-      CNY: { symbol: '¥', rate: 7.85, label: '人民币' },
-      MYR: { symbol: 'RM', rate: 4.78, label: '马币' }
+      MYR: { symbol: 'RM', rate: 4.48, label: '马币' },
+      SGD: { symbol: 'S$', rate: 1.39, label: '新币' },
+      CNY: { symbol: '¥', rate: 7.17, label: '人民币' }
     };
 
     const CATEGORIES = {
-      lodging:   { label: '住宿（已订/自填）', color: 'var(--chart-1)' },
+      flight:    { label: '往返机票（已付）', color: 'var(--chart-6)' },
+      lodging:   { label: '住宿（已付）', color: 'var(--chart-1)' },
       transport: { label: '交通', color: 'var(--chart-2)' },
       tickets:   { label: '门票/体验', color: 'var(--chart-3)' },
       food:      { label: '餐饮', color: 'var(--chart-4)' },
@@ -407,56 +435,63 @@
     const DAYS = [
       {
         day: 1, date: '2027/02/13', shortDate: '2/13 六', slug: 'day-1',
-        city: '哈尔施塔特', cityEn: 'Hallstatt · Arrival',
-        theme: '湖畔初见 · 入住百年遗产酒店',
-        tagline: '冬季薄雾中的明信片小镇，15:00 入住码头旁的 Heritage Hotel 湖景房',
+        city: '维也纳机场 → 哈尔施塔特', cityEn: 'TR 60 Arrival · Hallstatt',
+        theme: '清晨抵维也纳 · 火车直奔湖畔遗产酒店',
+        tagline: '08:30 搭乘 TR 60 降落维也纳 T3，换乘 ÖBB 火车穿越阿尔卑斯湖区直抵 Heritage Hotel',
         image: IMAGES.d1, fallback: IMG_FALLBACKS.d1,
-        distance: '小镇步行 3.5 km',
-        transit: '火车+渡轮 / 自驾停 P1 乘接驳车',
-        routeSummary: '渡轮码头 → 入住 Heritage Hotel → 集市广场 → 明信片观景台 → 湖畔晚餐',
+        distance: '火车约 226 km',
+        transit: 'ÖBB RJX/IC + R70 (约 4h, €20–47) + 渡轮 €3.50',
+        routeSummary: '08:30 VIE T3 落地 → 10:02 机场火车站 → Hallstatt 渡轮 → 15:00 入住 Heritage Hotel → 湖畔晚餐',
         bookingId: 'heritage',
         stay: {
-          name: 'Heritage Hotel Hallstatt（第 1/2 晚 · 已确认）',
+          name: 'Heritage Hotel Hallstatt（第 1/2 晚 · 已付 RM2,764.50）',
           area: 'Landungsplatz 101 · 15:00 后入住',
-          note: 'Superior Twin Lake View（2 人订单）。主楼 Kainz 就在渡轮码头旁，窗外即是湖光雪山；城市税约 €3/人/晚现场支付。',
+          note: 'Superior Twin Lake View（订单显示 2 人；城市税约 €3/人/晚现场另付）。请提前确认 3 位同行成人是否需加床或升级。',
           cost: 0
         },
         transitInfo: {
-          title: '抵达与停车贴士',
-          body: '若乘火车抵达 Hallstatt Bahnhof，出站即无缝接渡轮（单程 €3.50，约 8 分钟）直抵酒店门口。若自驾请停镇外 P1 停车场（约 €15/24h），酒店 09:00–19:00 每半小时有接驳车。'
+          title: '机场去哈尔施塔特火车指南',
+          body: '从 VIE T3 入境取行李后直下机场地下火车站（Flughafen Wien）：推荐抢 10:02 或 11:34 班次（ÖBB RJX/IC 经 Wien Hbf/Attnang-Puchheim 换 R70/REX70），总耗时 3h55m–4h15m。提前在 oebb.at 购 Sparschiene 早鸟票仅 €20–35/人（常价 €47–65），出站无缝衔接渡轮（€3.50/人，8 分钟）直抵酒店门口！'
         },
         mapDecor: { type: 'hallstatt' },
         stops: [
           {
-            id: 'd1-s1', time: '14:00', duration: '0.5h', cat: 'transport',
-            name: '哈尔施塔特渡轮码头 Landungsplatz', cost: 3.5, lat: 47.5628, lng: 13.6494,
-            addr: 'Landungsplatz, 4830 Hallstatt',
-            summary: '迎着雪峰与教堂尖顶缓缓靠岸，下船 1 分钟直达酒店前台。',
-            tip: '站到船头右侧视野最佳；冬季渡轮约每小时一班，提前查好火车衔接时刻。'
+            id: 'd1-s1', time: '08:30', duration: '1.2h', cat: 'transport',
+            name: '抵达维也纳国际机场 VIE T3（TR 60）', cost: 0, lat: 48.1103, lng: 16.5697,
+            addr: 'Vienna International Airport T3',
+            summary: '02:45 新加坡 T1 起飞，飞行 12h45m 抵达维也纳；入境+取行李约需 50–70 分钟。',
+            tip: '下机后顺着 Train / ÖBB 指示牌直接步行 5 分钟至地下机场火车站，提前在 ÖBB App 买好票扫码进站。'
           },
           {
-            id: 'd1-s2', time: '15:00', duration: '0.5h', cat: 'lodging',
-            name: '入住 · Heritage Hotel Hallstatt', cost: 0, lat: 47.5630, lng: 13.6490,
+            id: 'd1-s2', time: '10:02', duration: '4h', cat: 'transport',
+            name: 'ÖBB 火车：维也纳机场 → Hallstatt 车站', cost: 35, lat: 47.5621, lng: 13.6584,
+            addr: 'Flughafen Wien → Attnang-Puchheim → Hallstatt Bahnhof',
+            summary: '若赶不上 10:02 可改乘 11:34 班次（15:47 抵）；沿途风景从平原渐入雪山湖泊。',
+            tip: '按早鸟均值 €35/人估算（现场常价 €47–65）；大件行李放车厢行李架，留意 Attnang-Puchheim 站台换乘屏幕。'
+          },
+          {
+            id: 'd1-s3', time: '14:10', duration: '0.3h', cat: 'transport',
+            name: '渡轮横渡 → Heritage Hotel 入住 (15:00)', cost: 3.5, lat: 47.5630, lng: 13.6490,
             addr: 'Landungsplatz 101, 4830 Hallstatt',
-            summary: '已确认 2 晚（2/13–2/15）湖景高级双床房，先放行李小憩赏湖。',
-            tip: '记得问前台借用雨伞/浴袍，以及确认主楼桑拿室开放时段。'
+            summary: '渡轮班次与每趟抵达火车完全对接，下船 1 分钟即达主楼 Kainz 前台！',
+            tip: '如提前抵达可先寄放行李，问前台确认桑拿时间及晚餐订位。'
           },
           {
-            id: 'd1-s3', time: '15:45', duration: '1h', cat: 'other',
-            name: '集市广场 & 明信片观景台', cost: 0, lat: 47.5618, lng: 13.6487,
+            id: 'd1-s4', time: '16:00', duration: '1.2h', cat: 'other',
+            name: '集市广场 & 蓝调明信片观景台', cost: 0, lat: 47.5618, lng: 13.6487,
             addr: 'Gosaumühlstraße 67, 4830 Hallstatt',
-            summary: '沿湖岸北行约 10 分钟，在 2 月柔和斜阳下拍摄雪山倒影。',
-            tip: '下午 16:30–17:20 为蓝调黄金时段，教堂灯光初亮极其梦幻。'
+            summary: '傍晚 16:30–17:20 为 2 月阿尔卑斯蓝调黄金时段，湖面倒映暖灯与雪峰。',
+            tip: '红眼航班首日不必赶景点，轻装漫步拍一张黄昏明信片即可早早休息倒时差。'
           },
           {
-            id: 'd1-s4', time: '17:30', duration: '1.5h', cat: 'food',
+            id: 'd1-s5', time: '17:45', duration: '1.5h', cat: 'food',
             name: '晚餐 · Im Kainz 湖畔餐厅', cost: 36, lat: 47.5629, lng: 13.6491,
             addr: 'Landungsplatz 101 (酒店主楼)',
-            summary: '就在酒店主楼一层的传统奥地利料理，首晚不用在寒风里远走。',
-            tip: '招牌烤阿尔卑斯湖鳟鱼配黄油土豆；2月晚餐位紧俏，入住时顺手在前台预约。'
+            summary: '就在酒店主楼一层的传统奥地利料理，首晚零奔波安心享用烤鳟鱼。',
+            tip: '吃完正好回房泡个热水澡倒时差。'
           }
         ],
-        baseTransport: 3.5
+        baseTransport: 0
       },
       {
         day: 2, date: '2027/02/14', shortDate: '2/14 日', slug: 'day-2',
@@ -476,7 +511,7 @@
         },
         transitInfo: {
           title: '2月重要冬季提示（盐矿检修）',
-          body: '哈尔施塔特盐矿 (Salzwelten) 在冬季 11 月底至次年 4 月常处于检修停运期！建议 2/14 改成「达赫施泰因 Krippenstein 雪山缆车」或「巴德伊舍皇室温泉 Eurotherme Bad Ischl」（火车仅 22 分钟）。'
+          body: '哈尔施塔特盐矿冬季常检修！若改去巴德伊舍皇室温泉 (Eurotherme Bad Ischl)：乘渡轮 €3.50 至 Hallstatt 站，搭 ÖBB REX/R70 直达 Bad Ischl 仅 26 分钟（单程 €8–9，首班 05:50 / 末班约 18:48）。若晴好也可乘 543 巴士去 Krippenstein 雪山缆车。'
         },
         mapDecor: { type: 'hallstatt-day2' },
         stops: [
@@ -518,7 +553,7 @@
             optional: true
           }
         ],
-        baseTransport: 12.0
+        baseTransport: 24.0
       },
       {
         day: 3, date: '2027/02/15', shortDate: '2/15 一', slug: 'day-3',
@@ -527,7 +562,7 @@
         tagline: '11:00 退房穿越沃尔夫冈湖区，入住距莫扎特出生地仅 55 米的百年老店',
         image: IMAGES.d3, fallback: IMG_FALLBACKS.d3,
         distance: '约 72 km',
-        transit: '自驾约 1h15m / 543+150 风景巴士或火车',
+        transit: 'ÖBB 火车 2h25m (€25–35) + 渡轮 €3.50',
         routeSummary: '哈尔施塔特退房 → 圣吉尔根/沃尔夫冈湖 → Hotel Elefant 入住 → 粮食胡同',
         bookingId: 'elefant',
         stay: {
@@ -538,7 +573,7 @@
         },
         transitInfo: {
           title: '转场路线建议',
-          body: '推荐经巴德伊舍接 150 号风景巴士或沿 B158 自驾，途经沃尔夫冈湖畔小镇圣吉尔根 (St. Gilgen，莫扎特母亲故乡) 喝杯热咖啡歇脚，总耗时约 2 小时抵达萨尔茨堡。'
+          body: '【全火车推荐】11:00 退房后乘渡轮 (€3.50) 到 Hallstatt 站，乘 ÖBB REX70 至 Attnang-Puchheim（约 1h25m），再换 RJX/WESTbahn 至 Salzburg Hbf（约 50m），全程约 2h25m、参考票价 €25–35/人！下站乘 3/5/6/25 公交进老城步行 5 分钟即达 Hotel Elefant。若想顺逛圣吉尔根沃尔夫冈湖，可在 Bad Ischl 换 150 巴士。'
         },
         mapDecor: { type: 'salzburg-transfer' },
         stops: [
@@ -578,7 +613,7 @@
             tip: '注：Wirtshaus Elefant 周日休息，2/15 周一正常营业！'
           }
         ],
-        baseTransport: 18.0
+        baseTransport: 33.5
       },
       {
         day: 4, date: '2027/02/16', shortDate: '2/16 二', slug: 'day-4',
@@ -655,7 +690,7 @@
         tagline: '顺路探访多瑙河畔梅尔克修道院，入住 Hotel Atlanta 后打卡冬季限定露天冰场',
         image: IMAGES.d5, fallback: IMG_FALLBACKS.d5,
         distance: '约 297 km',
-        transit: '自驾 3h19m (A1) / ÖBB Railjet 约 2h40m',
+        transit: 'ÖBB 火车两段 €40–65（直达约 2h25m €14–45）',
         routeSummary: '萨尔茨堡退房 → 梅尔克修道院(顺停) → Hotel Atlanta 入住 → 感恩教堂 → 冰之梦滑冰场',
         bookingId: 'atlanta',
         stay: {
@@ -666,7 +701,7 @@
         },
         transitInfo: {
           title: '297 公里东行攻略',
-          body: '梅尔克 (Melk) 正好位于萨尔茨堡→维也纳 A1 高速与主干铁路上！中途停 2 小时逛巴洛克修道院吃午饭非常顺路。抵达维也纳后建议购买 Wiener Linien 48h/72h 通票覆盖 D5–D8。'
+          body: '【火车方案 A · 顺停梅尔克】Salzburg Hbf 经 Amstetten 换 REX 抵 Melk（约 2h32m，€28–55，站内有行李柜）；逛完再乘 Melk → St. Pölten → Wien Hbf（约 1h05m，€12–23）。【方案 B · 省力直达】乘 RJX 或 WESTbahn 直达维也纳仅 2h25m，早鸟票 €14–29！抵维也纳后买 7-Tage-Wien 电子通票（€25.20，2026 新票价）畅行全城。'
         },
         mapDecor: { type: 'melk-vienna' },
         stops: [
@@ -689,7 +724,7 @@
             name: '入住 · Hotel Atlanta 维也纳', cost: 0, lat: 48.2202, lng: 16.3547,
             addr: 'Währinger Straße 33–35, 1090 Wien',
             summary: '已确认 3 晚（2/17–2/20），三人汇合宽敞房型，开启维也纳篇。',
-            tip: '酒店近 U2 Schottentor 与电车 37/38/40/41/42 站，记得在售票机买 72h 公交通票（€17.10）。'
+            tip: '酒店近 U2 Schottentor 与电车 37/38/40/41/42 站，建议在 WienMobil App 购买 7-Tage-Wien 电子票（€25.20，比连买 3 张 24h 票省钱！）。'
           },
           {
             id: 'd5-s4', time: '16:30', duration: '0.6h', cat: 'other',
@@ -713,7 +748,7 @@
             tip: '酒店周边第 9 区有不少大学区宝藏餐馆，价格比 1 区游客街亲民不少。'
           }
         ],
-        baseTransport: 34.0
+        baseTransport: 48.0
       },
       {
         day: 6, date: '2027/02/18', shortDate: '2/18 四', slug: 'day-6',
@@ -722,7 +757,7 @@
         tagline: '从圣斯蒂芬哥特尖顶走到哈布斯堡冬宫，入夜沉醉在顶级交响乐声里',
         image: IMAGES.d6, fallback: IMG_FALLBACKS.d6,
         distance: '老城步行 6.2 km',
-        transit: '电车/U2 线 + 72h 公交通票 (€17.10)',
+        transit: '电车/U2 线 + 7日电子通票 (€25.20)',
         routeSummary: '圣斯蒂芬 → 格拉本大街 → Figlmüller → 霍夫堡 → 中央咖啡馆 → 金色大厅',
         bookingId: 'atlanta',
         stay: {
@@ -733,7 +768,7 @@
         },
         transitInfo: {
           title: '当日交通建议',
-          body: '今天从酒店门口乘电车或步行至 U2 Schottentor 站出发，使用昨日启用的 72 小时通票（€17.10），涵盖 D6–D8 全城地铁、有轨电车与巴士。'
+          body: '今天从酒店门口乘电车或步行至 U2 Schottentor 站出发，使用昨日启用的 7-Tage-Wien 电子通票（WienMobil App 购买 €25.20；机器纸票 €28.90，2026 新票价），覆盖全城地铁、电车与巴士（注意不含机场段）。'
         },
         mapDecor: { type: 'vienna-core' },
         stops: [
@@ -781,7 +816,7 @@
             optional: true
           }
         ],
-        baseTransport: 17.1
+        baseTransport: 25.2
       },
       {
         day: 7, date: '2027/02/19', shortDate: '2/19 五', slug: 'day-7',
@@ -827,11 +862,11 @@
             tip: '入馆直奔一楼克林姆特展厅抢先静静赏画，避免人流聚集。'
           },
           {
-            id: 'd7-s4', time: '17:00', duration: '1.2h', cat: 'tickets',
-            name: '可选 · 国家图书馆奢华大厅 / 博物馆', cost: 11, lat: 48.2062, lng: 16.3665,
-            addr: 'Josefsplatz 1, 1010 Wien',
-            summary: '欧洲最美巴洛克图书馆 Prunksaal，胡桃木书架与巨型天顶壁画。',
-            tip: '冬季天黑较早，逛室内图书馆或阿尔贝蒂娜美术馆极其合适。',
+            id: 'd7-s4', time: '17:00', duration: '1.2h', cat: 'other',
+            name: '退税采购 / 弗洛伊德博物馆（顺移至此日）', cost: 15, lat: 48.2186, lng: 16.3631,
+            addr: 'Kärntner Straße / Berggasse 19',
+            summary: '因 2/20 早班机 10:00 起飞，将伴手礼退税采购与酒店旁的弗洛伊德故居移至本日下午完成！',
+            tip: '同店满 €75.01 可开 Global Blue 退税单；今晚把退税单与托运行李打包妥当。',
             optional: true
           },
           {
@@ -846,60 +881,60 @@
       },
       {
         day: 8, date: '2027/02/20', shortDate: '2/20 六', slug: 'day-8',
-        city: '维也纳 · 返程', cityEn: 'Wien · Farewell & Departure',
-        theme: '慢调晨光 · 弗洛伊德故居与退税返程',
-        tagline: '在酒店旁的精神分析诞生地喝最后一杯 Melange，12:00 退房踏上归途',
+        city: '维也纳 → 新加坡', cityEn: 'TR 61 Departure · VIE → SIN',
+        theme: '清晨早退房 · 机场退税搭乘 10:00 返程',
+        tagline: '06:30 从 Hotel Atlanta 退房搭 S7 城铁直奔 VIE T3，10:00 飞返新加坡（次日 04:40 抵）',
         image: IMAGES.d8, fallback: IMG_FALLBACKS.d8,
-        distance: '周边步行 3 km + 赴机场',
-        transit: '72h 通票 + 机场 S7 (€4.50) / CAT',
-        routeSummary: '弗洛伊德博物馆 → 环城大道咖啡与采购 → Hotel Atlanta 退房 → 维也纳机场',
+        distance: '赴机场 22 km',
+        transit: 'S7 城铁 (€5.50 / 补 €2.50) 或 CAT (€14.90)',
+        routeSummary: '06:30 早退房 → Wien Mitte 换 S7 → 07:20 抵 VIE T3 退税托运 → 10:00 TR 61 起飞',
         bookingId: 'atlanta',
         stay: {
-          name: '12:00 前退房 · 返程离境',
-          area: 'Hotel Atlanta 可免费寄存行李',
-          note: '非欧盟游客同店单笔满 €75.01 可开退税单，建议提前 3 小时到达机场办理退税与托运。',
+          name: '航班 TR 61 过夜返程（2/21 04:40 抵 SIN T1）',
+          area: '06:30 前完成退房（提前告知前台）',
+          note: '今晚在航班上休息，2027年2月21日（周日）清晨 04:40 抵达新加坡樟宜机场 T1。',
           cost: 0
         },
         transitInfo: {
-          title: '前往维也纳机场 VIE',
-          body: '从酒店出发乘电车/地铁至 Wien Mitte（约 20 分钟），转乘 S7 城铁（约 25 分钟，€4.50，性价比极高）或 CAT 快轨（16 分钟，€14.90）；3 人同行也可直接打 Bolt/Uber 均摊（约 €45–55/车，省去搬行李换乘）。'
+          title: '清晨赶 10:00 国际航班火车贴士',
+          body: '从 Hotel Atlanta 步行/电车到 U2 Schottentor → Landstraße/Wien Mitte，转乘 S7 城铁直达 Flughafen Wien（约 35–42 分钟，每 30 分钟一班）。2026 新票价：单买机场 S7 为 €5.50/人（若持有 7-Tage-Wien 通票仅补机场段 €2.30–2.50）。想省搬行李也可 3 人合打 Bolt/Uber 约 €45–55/车直达 T3！'
         },
         mapDecor: { type: 'vienna-atlanta' },
         stops: [
           {
-            id: 'd8-s1', time: '09:30', duration: '1h', cat: 'tickets',
-            name: '弗洛伊德博物馆（酒店步行 8 分钟）', cost: 15, lat: 48.2186, lng: 16.3631,
-            addr: 'Berggasse 19, 1090 Wien',
-            summary: '精神分析大师工作与居住了 47 年的故居，就在 Hotel Atlanta 附近！',
-            tip: '步行过去仅 700 米，静谧小众，非常适合轻松的告别早晨。'
-          },
-          {
-            id: 'd8-s2', time: '10:45', duration: '1h', cat: 'other',
-            name: '环城大道最后采购 & 伴手礼退税', cost: 0, lat: 48.2089, lng: 16.3692,
-            addr: 'Kärntner Straße / Graben',
-            summary: '补齐 Manner 威化饼干、莫扎特球、施华洛世奇或小红帽咖啡豆。',
-            tip: '退税商品尽量放在随身行李或准备海关抽查，记得带护照原件。'
-          },
-          {
-            id: 'd8-s3', time: '12:00', duration: '0.5h', cat: 'lodging',
-            name: '退房 · Hotel Atlanta', cost: 0, lat: 48.2202, lng: 16.3547,
+            id: 'd8-s1', time: '06:30', duration: '0.2h', cat: 'lodging',
+            name: '早退房 · Hotel Atlanta', cost: 0, lat: 48.2202, lng: 16.3547,
             addr: 'Währinger Straße 33–35, 1090 Wien',
-            summary: '12:00 前办理退房；若为晚班机可将行李免费寄存前台再逛半日。',
-            tip: '提前确认三人往返机场是坐 S7 还是合乘 Bolt/Uber。'
+            summary: '提前一晚告知前台 06:30 退房，确认城市税结清与随身退税单。',
+            tip: '护照、登机牌二维码、所有未开封退税商品与小票集中放在好拿的位置。'
           },
           {
-            id: 'd8-s4', time: '12:45', duration: '1h', cat: 'food',
-            name: '告别午餐 · 苹果卷与维也纳咖啡', cost: 18, lat: 48.2160, lng: 16.3585,
-            addr: 'Schottentor / Votivpark 周边',
-            summary: '以热乎肉桂苹果卷配香草冰淇淋圆满收官 8 天奥地利冬日之旅。',
-            tip: '饭后顺着 Währinger Straße 走回酒店取行李，前往机场。'
+            id: 'd8-s2', time: '06:45', duration: '0.6h', cat: 'transport',
+            name: '火车赴机场：Wien Mitte → S7 Flughafen Wien', cost: 5.5, lat: 48.2063, lng: 16.3849,
+            addr: 'Wien Mitte / Landstraße → VIE T3',
+            summary: '搭乘早期 S7 城铁（每 30 分钟一班），也可花 €14.90 坐 16 分钟直达 CAT 快轨。',
+            tip: '如有 7 日通票只需在机器或 ÖBB App 买 Schwechat→Flughafen Wien 延伸段（€2.30–2.50）。'
           },
           {
-            id: 'd8-s5', time: '14:30', duration: '0.8h', cat: 'transport',
-            name: '前往维也纳国际机场 VIE', cost: 18, lat: 48.1103, lng: 16.5697,
-            addr: 'Wien-Schwechat Airport',
-            summary: '按 3 人合乘打车均摊约 €18/人预留（若乘 S7 城铁仅 €4.50/人）。',
-            tip: '请在航班起飞前至少 3 小时抵达，留足 Global Blue 退税盖章时间。'
+            id: 'd8-s3', time: '07:25', duration: '1.2h', cat: 'other',
+            name: 'VIE T3 值机托运 + Global Blue 退税盖章', cost: 0, lat: 48.1103, lng: 16.5697,
+            addr: 'Vienna International Airport T3',
+            summary: '预留 2.5 小时应对托运、海关退税查验（盖章后投递）与申根出境边检。',
+            tip: '托运行李里的退税品先办托运但不要急着放上行李带，等海关盖章后再交寄！'
+          },
+          {
+            id: 'd8-s4', time: '08:50', duration: '0.5h', cat: 'food',
+            name: '机场告别咖啡与简餐', cost: 14, lat: 48.1108, lng: 16.5705,
+            addr: 'VIE T3 禁区候机大厅',
+            summary: '安检与出境结束后喝最后一杯维也纳咖啡，准备登机。',
+            tip: 'TR 61 执飞机型为 B787-8，航程 11h40m。'
+          },
+          {
+            id: 'd8-s5', time: '10:00', duration: '11.7h', cat: 'flight',
+            name: 'Scoot TR 61 起飞 → 2/21 04:40 抵 SIN T1', cost: 0, lat: 48.1103, lng: 16.5697,
+            addr: 'VIE T3 → SIN Changi T1',
+            summary: '已包含在往返机票总额（SGD 4,319.81 / 3 人）内，圆满结束 8 天奥地利之旅。',
+            tip: '抵达新加坡樟宜机场后注意时差（维也纳比新加坡慢 7 小时，2 月冬令时）。'
           }
         ],
         baseTransport: 0
@@ -907,17 +942,22 @@
     ];
 
     // ==================== STATE PERSISTENCE ====================
-    const STORAGE_KEY = 'austria_2027_feb_state_v2';
+    const STORAGE_KEY = 'austria_2027_feb_state_v3';
 
     function loadState() {
       const defaults = {
         route: 'overview',
         season: 'feb',
-        currency: 'EUR',
-        travelers: 2,
+        currency: 'MYR',
+        travelers: 3,
         diningTier: 'classic',
-        budgetCapPerPerson: 900, // EUR excluding already-booked hotels
-        bookedHotelCosts: { heritage: 0, elefant: 0, atlanta: 0 }, // total per room/booking entered by user
+        includeFlightsInTotal: true,
+        budgetCapPerPerson: 2200, // EUR including flights + hotels + local spend
+        bookedHotelCosts: {
+          heritage: Number((2764.50 / 4.48).toFixed(2)), // RM 2,764.50 -> ≈ €617.08
+          elefant: 334.00,                               // EUR 334.00
+          atlanta: Number((1284.86 / 4.48).toFixed(2))   // RM 1,284.86 -> ≈ €286.80
+        },
         checkedStops: {},
         disabledOptional: {},
         customExpenses: []
@@ -991,7 +1031,7 @@
     }
 
     function getDayBudgetBreakdown(dayObj) {
-      const totals = { lodging: 0, transport: 0, tickets: 0, food: 0, other: 0 };
+      const totals = { flight: 0, lodging: 0, transport: 0, tickets: 0, food: 0, other: 0 };
       if (dayObj.day <= 7) {
         totals.lodging += getBookingNightlyPP(dayObj.bookingId);
       }
@@ -1007,13 +1047,20 @@
       return { ...totals, total };
     }
 
+    function getFlightPerPersonEur() {
+      return state.includeFlightsInTotal ? (FLIGHTS.totalEur / Math.max(1, state.travelers)) : 0;
+    }
+
     function getTripBudgetSummary() {
-      const totals = { lodging: 0, transport: 0, tickets: 0, food: 0, other: 0, total: 0 };
+      const totals = { flight: 0, lodging: 0, transport: 0, tickets: 0, food: 0, other: 0, total: 0 };
       const byDay = DAYS.map(d => {
         const b = getDayBudgetBreakdown(d);
-        Object.keys(totals).forEach(k => totals[k] += b[k] || 0);
+        Object.keys(b).forEach(k => { if (k in totals) totals[k] += b[k] || 0; });
         return { day: d, ...b };
       });
+      const flPP = getFlightPerPersonEur();
+      totals.flight = flPP;
+      totals.total += flPP;
       return { totals, byDay };
     }
 
@@ -1201,18 +1248,18 @@
 
     // ==================== SVG MAP: LOCAL DAY SCHEMATIC + GPS ====================
     const SHORT_MAP_LABELS = {
-      'd1-s1': '渡轮码头', 'd1-s2': 'Heritage酒店', 'd1-s3': '明信片观景', 'd1-s4': 'Im Kainz晚餐',
+      'd1-s1': 'VIE T3落地', 'd1-s2': 'ÖBB火车4h', 'd1-s3': 'Heritage入住', 'd1-s4': '明信片观景', 'd1-s5': 'Im Kainz晚餐',
       'd2-s1': '晨雾观景台', 'd2-s2': '人骨教堂', 'd2-s3': '湖畔午餐', 'd2-s4': '雪山/温泉', 'd2-s5': '情人节晚餐',
       'd3-s1': '退房出发', 'd3-s2': '圣吉尔根', 'd3-s3': 'Elefant酒店', 'd3-s4': '莫扎特故居', 'd3-s5': '老店晚餐',
       'd4-s1': '米拉贝尔宫', 'd4-s2': '大教堂广场', 'd4-s3': '百年啤酒馆', 'd4-s4': '萨尔茨堡要塞', 'd4-s5': '萨赫咖啡馆', 'd4-s6': '千年餐厅',
       'd5-s1': '萨尔茨堡出发', 'd5-s2': '梅尔克修道院', 'd5-s3': 'Atlanta酒店', 'd5-s4': '感恩教堂', 'd5-s5': '冰之梦滑冰', 'd5-s6': '第9区晚餐',
       'd6-s1': '圣斯蒂芬', 'd6-s2': '格拉本大街', 'd6-s3': 'Figlmüller', 'd6-s4': '霍夫堡', 'd6-s5': '中央咖啡馆', 'd6-s6': '金色大厅',
-      'd7-s1': '美泉宫', 'd7-s2': '纳旭市场', 'd7-s3': '美景宫', 'd7-s4': '国家图书馆', 'd7-s5': 'Plachutta',
-      'd8-s1': '弗洛伊德故居', 'd8-s2': '采购退税', 'd8-s3': 'Atlanta退房', 'd8-s4': '告别午餐', 'd8-s5': '维也纳机场'
+      'd7-s1': '美泉宫', 'd7-s2': '纳旭市场', 'd7-s3': '美景宫', 'd7-s4': '退税/弗洛伊德', 'd7-s5': 'Plachutta',
+      'd8-s1': '06:30早退房', 'd8-s2': 'S7城铁赴机场', 'd8-s3': '值机与退税', 'd8-s4': '告别咖啡', 'd8-s5': '10:00 TR 61'
     };
 
     const SCHEMATIC_COORDS = {
-      1: [[332, 162, 0, 28], [248, 128, 0, -24], [128, 114, 0, -24], [186, 224, 0, 28]],
+      1: [[386, 86, 0, -24], [272, 118, 0, -24], [186, 178, 0, 28], [108, 126, 0, -24], [254, 228, 0, 28]],
       2: [[118, 108, 0, -24], [244, 102, 0, -24], [306, 178, 0, 28], [116, 222, 0, 28], [234, 240, 0, 28]],
       3: [[ 78, 218, 0, 28], [176, 132, 0, -24], [272, 184, 0, 28], [358, 112, 0, -24], [354, 228, 0, 28]],
       4: [[196,  78, 0, -24], [220, 152, 0, -24], [ 88, 118, 0, -24], [344, 226, 0, 28], [338, 120, 0, -24], [202, 232, 0, 28]],
@@ -1382,7 +1429,7 @@
       const maxVal = Math.max(...byDay.map(d => d.total), 100) * 1.15;
       const colW = (W - padL - padR) / byDay.length;
       const barW = Math.min(42, colW * 0.56);
-      const cats = ['lodging','transport','tickets','food','other'];
+      const cats = ['flight','lodging','transport','tickets','food','other'];
       const grid = [0, 0.5, 1].map(f => {
         const val = maxVal * f, y = padT + (1 - f) * (H - padT - padB);
         return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="0.7" stroke-dasharray="3 4"/>
@@ -1419,7 +1466,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 text-xs mb-2">
               <span class="px-2 py-0.5 rounded-md font-semibold bg-[var(--success)]/15 text-[var(--success)]">已确认 · 第 ${idx + 1} 站</span>
-              <span class="font-medium text-[var(--muted-foreground)] tabular-nums">${bk.nights} 晚</span>
+              <span class="font-semibold text-[var(--foreground)] tabular-nums">${bk.paidOriginal} · ${bk.nights}晚</span>
             </div>
             <h3 class="font-serif-editorial text-base font-semibold text-[var(--foreground)]">${bk.hotel}</h3>
             <div class="text-xs font-medium text-[var(--foreground)] mt-1">${bk.dates}</div>
@@ -1476,12 +1523,12 @@
                 <div class="text-xs uppercase tracking-[0.2em] opacity-90 mb-2">2027年2月13日（六）– 2月20日（六） · 8天7晚</div>
                 <h1 class="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">奥地利 8 日冬韵之旅</h1>
                 <p class="text-sm sm:text-base opacity-90 mt-2.5 leading-relaxed">
-                  已严格匹配您的 3 家已确认住宿（哈尔施塔特 2 晚 → 萨尔茨堡 2 晚 → 维也纳 3 晚），特别加入 2/14 情人节雪湖方案与 2 月限定维也纳市政厅露天冰场。
+                  已严格匹配您的 3 家已确认住宿（哈尔施塔特 2 晚 → 萨尔茨堡 2 晚 → 维也纳 3 晚），已接入酷航 TR 60/61 往返航班、三家实付房费及全程 ÖBB 火车时间与票价表。
                 </p>
               </div>
               <div class="flex flex-wrap gap-2.5 shrink-0">
                 <button type="button" data-nav="day-1" class="px-4 py-2.5 rounded-xl bg-white text-neutral-900 text-sm font-semibold hover:bg-neutral-100 transition-colors">从 2/13 (D1) 开始 →</button>
-                <button type="button" data-nav="budget" class="px-4 py-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/30 text-white text-sm font-medium hover:bg-white/25 transition-colors">预算与房费补填</button>
+                <button type="button" data-nav="budget" class="px-4 py-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/30 text-white text-sm font-medium hover:bg-white/25 transition-colors">查看预算总表</button>
               </div>
             </div>
           </section>
@@ -1494,9 +1541,9 @@
               <div class="text-xs text-[var(--muted-foreground)] mt-1">2027 年 · 8 天 7 晚</div>
             </div>
             <div class="surface-card p-4">
-              <div class="text-xs text-[var(--muted-foreground)]">预计当地花销（人均）</div>
+              <div class="text-xs text-[var(--muted-foreground)]">全程预计总计（人均）</div>
               <div class="text-xl sm:text-2xl font-semibold mt-1 tabular-nums">${fmtMoney(totals.total)}</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-1">${Object.values(state.bookedHotelCosts).some(v=>v>0) ? '含已填房费分摊' : '不含 3 家已订住宿'}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">${state.includeFlightsInTotal ? '含机票+3家酒店+当地消费' : '含3家酒店+当地消费'}</div>
             </div>
             <div class="surface-card p-4">
               <div class="text-xs text-[var(--muted-foreground)]">2月雪季日照</div>
@@ -1519,9 +1566,69 @@
                 <h2 class="font-serif-editorial text-xl font-semibold">已确认的 3 家住宿日程</h2>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5">公开网页已自动隐藏预订编码与入住人姓名，保护个人隐私</p>
               </div>
-              <button type="button" data-nav="budget" class="text-xs font-medium text-[var(--link)] hover:underline">在预算表补填实际房费 →</button>
+              <button type="button" data-nav="budget" class="text-xs font-medium text-[var(--link)] hover:underline">查看完整账单与分摊 →</button>
+            </div>
+            <!-- Confirmed Scoot Flights Banner -->
+            <div class="surface-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4" style="border-left-color: var(--primary);">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded-md font-semibold bg-[var(--success)]/15 text-[var(--success)]">已出票 · 往返航班</span>
+                  <span class="text-[var(--muted-foreground)]">${FLIGHTS.airline}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-6 text-xs sm:text-sm">
+                  <div><strong class="text-[var(--foreground)]">去程 ${FLIGHTS.outbound.date}</strong> · <span class="font-mono">${FLIGHTS.outbound.code}</span> · ${FLIGHTS.outbound.dep} → ${FLIGHTS.outbound.arr} <span class="text-[var(--muted-foreground)]">(${FLIGHTS.outbound.dur})</span></div>
+                  <div><strong class="text-[var(--foreground)]">回程 ${FLIGHTS.inbound.date}</strong> · <span class="font-mono">${FLIGHTS.inbound.code}</span> · ${FLIGHTS.inbound.dep} → ${FLIGHTS.inbound.arr} <span class="text-[var(--muted-foreground)]">(${FLIGHTS.inbound.dur})</span></div>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">${FLIGHTS.breakdown}（已隐藏预订参考号以保护隐私）</div>
+              </div>
+              <div class="lg:text-right shrink-0">
+                <div class="text-xs text-[var(--muted-foreground)]">3 人往返总价</div>
+                <div class="text-lg font-semibold text-[var(--foreground)] tabular-nums">${FLIGHTS.paidOriginal}</div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">折合 ${fmtMoney(FLIGHTS.totalEur)}（人均 ${fmtMoney(FLIGHTS.totalEur/3)}）</div>
+              </div>
+            </div>
+            <!-- Party size discrepancy alert -->
+            <div class="rounded-xl border border-[var(--warning)]/40 bg-[var(--warning)]/10 px-4 py-3 text-xs text-[var(--foreground)] leading-relaxed">
+              <strong>人数核对提醒：</strong>往返机票与维也纳 <strong>Hotel Atlanta</strong> 均为 <strong>3 名大人</strong>，而 <strong>Heritage Hotel Hallstatt</strong> 与 <strong>Hotel Elefant Salzburg</strong> 的订单截图显示为 <strong>2 名大人</strong>。出发前请务必联系这两家酒店确认 3 人入住规定、加床费或是否需调整房型。
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${bookingCards}</div>
+          </section>
+
+          <!-- Full Train Schedule & Fare Table -->
+          <section class="surface-card overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 class="font-serif-editorial text-xl font-semibold">全行程火车时刻与票价速查表</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">按「能坐火车就火车」原则整理，建议提前 3–6 周上 <span class="font-mono">oebb.at</span> 购买 Sparschiene 早鸟票</p>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">2026–2027 参考票价（EUR/人）</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left min-w-[700px]">
+                <thead class="bg-[var(--secondary)]/55 text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                  <tr>
+                    <th class="py-2.5 px-4 font-medium">日期</th>
+                    <th class="py-2.5 px-4 font-medium">路段</th>
+                    <th class="py-2.5 px-4 font-medium">推荐车次 / 换乘</th>
+                    <th class="py-2.5 px-4 font-medium">建议出发时间</th>
+                    <th class="py-2.5 px-4 font-medium">耗时</th>
+                    <th class="py-2.5 px-4 font-medium">参考票价（单人）</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${TRAIN_LEGS.map(t => `
+                    <tr class="hover:bg-[var(--secondary)]/25 transition-colors">
+                      <td class="py-2.5 px-4 whitespace-nowrap"><button type="button" data-nav="day-${t.day}" class="font-medium text-[var(--link)] hover:underline">${t.date}</button></td>
+                      <td class="py-2.5 px-4 font-semibold text-[var(--foreground)] whitespace-nowrap">${t.route}</td>
+                      <td class="py-2.5 px-4 text-[var(--muted-foreground)]">${t.detail}</td>
+                      <td class="py-2.5 px-4 text-[var(--foreground)] whitespace-nowrap">${t.sampleTimes}</td>
+                      <td class="py-2.5 px-4 whitespace-nowrap tabular-nums">${t.dur}</td>
+                      <td class="py-2.5 px-4 font-medium text-[var(--foreground)]">${t.fare}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <!-- Full Route Map -->
@@ -1560,7 +1667,7 @@
                   <h2 class="font-serif-editorial text-lg font-semibold">费用结构速览（人均）</h2>
                   <button type="button" data-nav="budget" class="text-xs font-medium text-[var(--link)] hover:underline">完整预算表 →</button>
                 </div>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">默认不含已预订房费（可在预算页手动填写金额计入分摊）</p>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">已包含 3 家酒店实付房费与往返机票（可在预算页开关机票计入）</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                 ${renderBudgetDonut(totals)}
@@ -1843,6 +1950,9 @@
       const isOver = diff < 0;
 
       const ledger = [];
+      if (state.includeFlightsInTotal) {
+        ledger.push({ id: 'flight-rt', day: 1, shortDate: '2/13–20', city: 'SIN↔VIE', title: '往返机票：Scoot TR 60/61（含 Bundles 与税费，3人 S$4,319.81）', category: 'flight', eur: getFlightPerPersonEur(), source: '已出票' });
+      }
       DAYS.forEach(d => {
         if (d.day <= 7) {
           const nightPP = getBookingNightlyPP(d.bookingId);
@@ -1875,7 +1985,7 @@
             <div>
               <div class="text-xs uppercase tracking-[0.2em] text-[var(--muted-foreground)] mb-1">BUDGET PLANNER · 2027/02/13–20</div>
               <h1 class="font-serif-editorial text-2xl sm:text-3xl font-semibold">奥地利 8 日预算总表</h1>
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">3 家已预订住宿默认记 €0（免重复计算），可在下方自行填入各单总房费自动按晚与人数分摊</p>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">已预填您的 3 家酒店实付房费与往返机票（按最新汇率换算），支持一键切换币种与人数分摊</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="export-csv-btn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)]">导出 CSV</button>
@@ -1885,11 +1995,17 @@
 
           <!-- Optional Booked Hotel Cost Inputs -->
           <section class="surface-card p-4 sm:p-5 space-y-3">
-            <div class="text-sm font-semibold text-[var(--foreground)]">已确认 3 家住宿总价补填（选填 · 欧元整单金额，仅存本地浏览器）</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-semibold text-[var(--foreground)]">已确认固定费用（实际已付 · 可随时手动调整欧元数值）</div>
+              <label class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer">
+                <input id="toggle-flights" type="checkbox" ${state.includeFlightsInTotal ? 'checked' : ''} class="accent-[var(--primary)]" />
+                计入往返机票 (${FLIGHTS.paidOriginal} ≈ ${fmtMoney(FLIGHTS.totalEur)})
+              </label>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               ${BOOKINGS.map(bk => `
                 <label class="block space-y-1">
-                  <span class="text-[var(--muted-foreground)]">${bk.hotel}（${bk.nights}晚 · ${bk.city}）</span>
+                  <span class="text-[var(--muted-foreground)]">${bk.hotel}（实付 ${bk.paidOriginal} · ${bk.nights}晚）</span>
                   <input data-hotel-cost="${bk.id}" type="number" min="0" step="1" value="${state.bookedHotelCosts[bk.id] || ''}" placeholder="如：420（留空不计）" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)] tabular-nums" />
                 </label>
               `).join('')}
@@ -1909,7 +2025,7 @@
             </div>
             <div>
               <label for="cap-slider" class="block text-xs text-[var(--muted-foreground)] mb-1.5">人均目标上限：<strong class="text-[var(--foreground)] tabular-nums">${fmtMoney(state.budgetCapPerPerson)}</strong></label>
-              <input id="cap-slider" type="range" min="400" max="2800" step="50" value="${state.budgetCapPerPerson}" class="w-full accent-[var(--primary)]" />
+              <input id="cap-slider" type="range" min="800" max="3800" step="50" value="${state.budgetCapPerPerson}" class="w-full accent-[var(--primary)]" />
             </div>
           </section>
 
@@ -2087,6 +2203,8 @@
         showToast('已更新已订住宿分摊金额');
         render();
       }));
+      const flTog = document.getElementById('toggle-flights');
+      if (flTog) flTog.addEventListener('change', () => { state.includeFlightsInTotal = flTog.checked; saveState(); render(); });
       const trIn = document.getElementById('travelers-input');
       if (trIn) trIn.addEventListener('change', () => { state.travelers = Number(trIn.value); saveState(); render(); });
       const dinSel = document.getElementById('dining-select');
@@ -2113,13 +2231,14 @@
       const resetBtn = document.getElementById('reset-state-btn');
       if (resetBtn) resetBtn.addEventListener('click', () => {
         state.customExpenses = []; state.disabledOptional = {}; state.checkedStops = {};
-        state.bookedHotelCosts = { heritage: 0, elefant: 0, atlanta: 0 };
-        saveState(); showToast('已重置打卡、房费补填与自定义开销'); render();
+        state.bookedHotelCosts = { heritage: Number((2764.50/4.48).toFixed(2)), elefant: 334.00, atlanta: Number((1284.86/4.48).toFixed(2)) }; state.includeFlightsInTotal = true;
+        saveState(); showToast('已重置打卡与自定义开销，保留已确认机酒价格'); render();
       });
     }
 
     function exportBudgetCSV() {
       const rows = [['日期','城市','项目','类别','金额(EUR/人)','来源']];
+      if (state.includeFlightsInTotal) rows.push(['2027/02/13-20', 'SIN-VIE', 'Scoot TR 60/61 往返机票 (S$4,319.81/3人)', '往返机票', getFlightPerPersonEur().toFixed(2), '已出票']);
       DAYS.forEach(d => {
         if (d.day <= 7) {
           const npp = getBookingNightlyPP(d.bookingId);
