@@ -1985,7 +1985,7 @@
             const nextStop = actIdx >= 0 && actIdx < d.stops.length - 1 ? d.stops[actIdx + 1] : null;
             const pills = d.stops.map((s, i) => {
               const isAct = activeStopId === s.id;
-              const shortLbl = (SHORT_MAP_LABELS[s.id] || s.name).slice(0, 6);
+              const shortLbl = SHORT_MAP_LABELS[s.id] || s.name.slice(0, 10);
               return `<button type="button" data-hero-stop="${s.id}" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${isAct ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">${i+1} ${escapeHtml(shortLbl)}</button>`;
             }).join('');
             return `
