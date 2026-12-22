@@ -37,7 +37,17 @@
     }
 
     .hero-scrim {
-      background: linear-gradient(180deg, rgba(12,16,22,0.16) 0%, rgba(12,16,22,0.34) 45%, rgba(12,16,22,0.84) 100%);
+      background: linear-gradient(180deg, rgba(12,16,22,0.12) 0%, rgba(12,16,22,0.28) 45%, rgba(12,16,22,0.82) 100%);
+    }
+    .photo-scrim-clean {
+      background: linear-gradient(180deg, rgba(10,14,20,0.02) 0%, rgba(10,14,20,0.04) 55%, rgba(10,14,20,0.78) 100%);
+    }
+    .hero-photo-fade {
+      animation: photoPop 0.25s ease-out;
+    }
+    @keyframes photoPop {
+      from { opacity: 0.45; transform: scale(1.015); }
+      to { opacity: 1; transform: scale(1); }
     }
     .card-scrim {
       background: linear-gradient(180deg, rgba(12,16,22,0.06) 0%, rgba(12,16,22,0.22) 52%, rgba(12,16,22,0.8) 100%);
@@ -262,6 +272,224 @@
       d7: 'linear-gradient(135deg, #3c4d3e 0%, #8c7b56 55%, #d6be86 100%)',
       d8: 'linear-gradient(135deg, #3a424d 0%, #7d8792 50%, #cbb9a2 100%)'
     };
+
+    const STOP_PHOTOS = {
+  "d1-s1": {
+    "src": "assets/landmarks/vie_t3.jpg",
+    "label": "维也纳国际机场 T3 (外景)",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:Vienna_airport_terminal_3.jpg"
+  },
+  "d1-s2": {
+    "src": "assets/landmarks/vie_airport_stn.jpg",
+    "label": "维也纳机场地下火车站 Flughafen Wien",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:Wien_Flughafen_railway_station.jpg"
+  },
+  "d1-s3": {
+    "src": "assets/landmarks/heritage_hotel.jpg",
+    "label": "哈尔施塔特渡轮码头 / Heritage Hotel 所在",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:Hallstatt_Landungsplatz.jpg"
+  },
+  "d1-s4": {
+    "src": "assets/landmarks/hallstatt_view.jpg",
+    "label": "哈尔施塔特经典明信片视角",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Hallstatt"
+  },
+  "d1-s5": {
+    "src": "assets/landmarks/hallstatt_kainz.jpg",
+    "label": "哈尔施塔特集市广场与湖畔餐厅",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AHallstatt_Marktplatz_%2853948396%29.jpg"
+  },
+  "d2-s1": {
+    "src": "assets/landmarks/hallstatt_view.jpg",
+    "label": "哈尔施塔特经典明信片视角",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Hallstatt"
+  },
+  "d2-s2": {
+    "src": "assets/landmarks/hallstatt_ossuary.jpg",
+    "label": "哈尔施塔特人骨屋 Beinhaus",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AHallstatt_-_Beinhaus_2a.jpg"
+  },
+  "d2-s3": {
+    "src": "assets/landmarks/gruener_baum.jpg",
+    "label": "Seehotel Grüner Baum 湖畔酒店",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AHotel_Gr%C3%BCner_Baum_in_Hallstatt.jpg"
+  },
+  "d2-s4": {
+    "src": "assets/landmarks/krippenstein.jpg",
+    "label": "达赫施泰因 Krippenstein 雪山",
+    "wikiUrl": "https://de.wikipedia.org/wiki/Krippenstein"
+  },
+  "d2-s5": {
+    "src": "assets/landmarks/hallstatt_kainz.jpg",
+    "label": "哈尔施塔特集市广场与湖畔餐厅",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AHallstatt_Marktplatz_%2853948396%29.jpg"
+  },
+  "d3-s1": {
+    "src": "assets/landmarks/hallstatt_station.jpg",
+    "label": "哈尔施塔特火车站 Hallstatt Bahnhof",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AHallstatt_train_station_boat_stop.jpeg"
+  },
+  "d3-s2": {
+    "src": "assets/landmarks/st_gilgen.jpg",
+    "label": "圣吉尔根 · 沃尔夫冈湖",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3ASankt_Gilgen_at_winter.jpg"
+  },
+  "d3-s3": {
+    "src": "assets/landmarks/hotel_elefant.jpg",
+    "label": "萨尔茨堡 Hotel Elefant 总店",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:Sigmund-Haffner-Gasse_4-1.jpg"
+  },
+  "d3-s4": {
+    "src": "assets/landmarks/getreidegasse.jpg",
+    "label": "粮食胡同 & 莫扎特出生地",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Getreidegasse"
+  },
+  "d3-s5": {
+    "src": "assets/landmarks/hotel_elefant.jpg",
+    "label": "萨尔茨堡 Hotel Elefant 总店",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:Sigmund-Haffner-Gasse_4-1.jpg"
+  },
+  "d4-s1": {
+    "src": "assets/landmarks/mirabell.jpg",
+    "label": "米拉贝尔宫与花园",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AAUT_Salzburg%2C_Schloss_Mirabell%2C_Mirabellgarten_0011.jpg"
+  },
+  "d4-s2": {
+    "src": "assets/landmarks/salzburg_cathedral.jpg",
+    "label": "萨尔茨堡大教堂",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Salzburg_Cathedral"
+  },
+  "d4-s3": {
+    "src": "assets/landmarks/augustiner_salzburg.jpg",
+    "label": "Augustiner 百年修道院啤酒馆",
+    "wikiUrl": "https://de.wikipedia.org/wiki/Augustiner_Br%C3%A4u_Kloster_M%C3%BClln"
+  },
+  "d4-s4": {
+    "src": "assets/landmarks/hohensalzburg.jpg",
+    "label": "萨尔茨堡要塞",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3ASalzburg_Altstadt_Panorama_20170409_02.jpg"
+  },
+  "d4-s5": {
+    "src": "assets/landmarks/cafe_sacher_sbg.jpg",
+    "label": "萨尔茨堡萨赫咖啡馆 / 酒店",
+    "wikiUrl": "https://de.wikipedia.org/wiki/Hotel_Sacher_Salzburg"
+  },
+  "d4-s6": {
+    "src": "assets/landmarks/st_peter_sbg.jpg",
+    "label": "St. Peter 千年修道院餐厅",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3ASt_Peter_Stiftskulinarium_%2850389177883%29.jpg"
+  },
+  "d5-s1": {
+    "src": "assets/landmarks/obb_railjet.jpg",
+    "label": "ÖBB Railjet 高速列车",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:%C3%96BB_Railjet_at_Wien_Hauptbahnhof.jpg"
+  },
+  "d5-s2": {
+    "src": "assets/landmarks/melk_abbey.jpg",
+    "label": "梅尔克修道院 Stift Melk",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AStift_Melk_Nordseite_01.jpg"
+  },
+  "d5-s3": {
+    "src": "assets/landmarks/hotel_atlanta.jpg",
+    "label": "维也纳 Hotel Atlanta",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AWien_09_W%C3%A4hringer_Stra%C3%9Fe_011_a.jpg"
+  },
+  "d5-s4": {
+    "src": "assets/landmarks/votivkirche.jpg",
+    "label": "维也纳感恩教堂 Votivkirche",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AWien09_Rooseveltplatz_Votivkirche_GD_Votivkirche_Baubeginn_2019-0511_GuentherZ_1100.jpg"
+  },
+  "d5-s5": {
+    "src": "assets/landmarks/wiener_eistraum.jpg",
+    "label": "维也纳市政厅「冰之梦」露天滑冰场",
+    "wikiUrl": "https://de.wikipedia.org/wiki/Wiener_Eistraum"
+  },
+  "d5-s6": {
+    "src": "assets/landmarks/hotel_atlanta.jpg",
+    "label": "维也纳 Hotel Atlanta",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AWien_09_W%C3%A4hringer_Stra%C3%9Fe_011_a.jpg"
+  },
+  "d6-s1": {
+    "src": "assets/landmarks/stephansdom.jpg",
+    "label": "维也纳圣斯蒂芬大教堂",
+    "wikiUrl": "https://en.wikipedia.org/wiki/St._Stephen%27s_Cathedral,_Vienna"
+  },
+  "d6-s2": {
+    "src": "assets/landmarks/graben.jpg",
+    "label": "格拉本大街 & 黑死病纪念柱",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Graben,_Vienna"
+  },
+  "d6-s3": {
+    "src": "assets/landmarks/figlmueller.jpg",
+    "label": "Figlmüller 维也纳炸牛排",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AFiglm%C3%BCller_Wollzeile_Wien_2.JPG"
+  },
+  "d6-s4": {
+    "src": "assets/landmarks/hofburg.jpg",
+    "label": "霍夫堡皇宫 Michaelertrakt",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AHofburg_Michaelertrakt_Wien%2C_Panorama.jpg"
+  },
+  "d6-s5": {
+    "src": "assets/landmarks/cafe_central.jpg",
+    "label": "中央咖啡馆 Café Central 内景",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AWien_Cafe_Central_2004.jpg"
+  },
+  "d6-s6": {
+    "src": "assets/landmarks/musikverein.jpg",
+    "label": "维也纳金色大厅",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AMusikverein_Goldener_Saal.jpg"
+  },
+  "d7-s1": {
+    "src": "assets/landmarks/schoenbrunn.jpg",
+    "label": "美泉宫 Schloss Schönbrunn",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3ASchloss_Sch%C3%B6nbrunn_Wien_2014_%28Zuschnitt_1%29.jpg"
+  },
+  "d7-s2": {
+    "src": "assets/landmarks/naschmarkt.jpg",
+    "label": "维也纳纳旭市场 Naschmarkt",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AWien%2C_Naschmarkt_--_2018_--_3109.jpg"
+  },
+  "d7-s3": {
+    "src": "assets/landmarks/belvedere.jpg",
+    "label": "美景宫上宫 Upper Belvedere",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Belvedere,_Vienna"
+  },
+  "d7-s4": {
+    "src": "assets/landmarks/freud_museum.jpg",
+    "label": "弗洛伊德博物馆 Berggasse 19",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AWien_-_Sigmund_Freud_Museum_%28a%29.JPG"
+  },
+  "d7-s5": {
+    "src": "assets/landmarks/plachutta.jpg",
+    "label": "Plachutta Wollzeile 38 餐厅",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:Plachutta_Wollzeile_38%2C_1010_Wien.JPG"
+  },
+  "d8-s1": {
+    "src": "assets/landmarks/hotel_atlanta.jpg",
+    "label": "维也纳 Hotel Atlanta",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AWien_09_W%C3%A4hringer_Stra%C3%9Fe_011_a.jpg"
+  },
+  "d8-s2": {
+    "src": "assets/landmarks/wien_mitte.jpg",
+    "label": "Wien Mitte / Landstraße 车站",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Wien_Mitte_railway_station"
+  },
+  "d8-s3": {
+    "src": "assets/landmarks/vie_t3_gate.jpg",
+    "label": "维也纳机场 T3 (Skylink 大厅)",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:VIE_Terminal_3_Ankunftsebene.jpg"
+  },
+  "d8-s4": {
+    "src": "assets/landmarks/vie_t3.jpg",
+    "label": "维也纳国际机场 T3 (外景)",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File:Vienna_airport_terminal_3.jpg"
+  },
+  "d8-s5": {
+    "src": "assets/landmarks/scoot_plane.jpg",
+    "label": "酷航 Scoot B787-8",
+    "wikiUrl": "https://commons.wikimedia.org/wiki/File%3AScoot_Boeing_787_9V-OFI_Perth_2026_%2801%29.jpg"
+  }
+};
 
     // ==================== CONFIRMED HOTEL BOOKINGS (NO CODES / NAMES FOR PRIVACY) ====================
     const FLIGHTS = {
@@ -1277,7 +1505,7 @@
       if (dayObj.mapDecor.type.startsWith('hallstatt')) {
         terrainSvg = `
           <path d="M352,-10 Q374,145 344,310 L475,310 L475,-10 Z" fill="var(--chart-2)" opacity="0.16"/>
-          <text x="412" y="96" text-anchor="middle" fill="var(--chart-2)" font-size="12" opacity="0.88">哈尔施塔特湖</text>
+          <text x="412" y="196" text-anchor="middle" fill="var(--chart-2)" font-size="12" opacity="0.88">哈尔施塔特湖</text>
         `;
       } else if (dayObj.mapDecor.type.startsWith('salzburg')) {
         terrainSvg = `
@@ -1734,6 +1962,7 @@
                 <span class="font-medium text-[var(--foreground)]">贴士：</span>${escapeHtml(s.tip)}
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <button type="button" data-view-photo="${s.id}" class="px-2.5 py-1 rounded-md border border-[var(--primary)]/45 bg-[var(--primary)]/10 text-[var(--foreground)] font-medium hover:border-[var(--primary)]">看实景图 ↑</button>
                 <button type="button" data-focus-stop="${s.id}" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">地图定位</button>
                 <a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--link)] hover:underline">Google 地图 ↗</a>
                 ${s.optional ? `<button type="button" data-toggle-opt="${s.id}" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">${isDisabledOpt ? '重新纳入预算' : '暂不参加（扣除预算）'}</button>` : ''}
@@ -1747,21 +1976,73 @@
 
       return `
         <div class="space-y-6 page-enter">
-          <section class="relative rounded-2xl overflow-hidden min-h-[240px] sm:min-h-[300px] flex items-end border border-[var(--card-border)]">
-            ${heroImgTag('d' + d.day, `${d.city} 封面`, 'absolute inset-0')}
-            <div class="absolute inset-0 hero-scrim"></div>
-            <div class="relative z-10 p-5 sm:p-8 w-full text-white flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div class="max-w-2xl">
-                <div class="text-xs uppercase tracking-[0.18em] opacity-90 mb-1.5">DAY ${d.day} / 8 · ${d.date}（${d.shortDate.split(' ')[1]}）· ${d.cityEn}</div>
-                <h1 class="font-serif-editorial text-2xl sm:text-3xl lg:text-[2.1rem] font-semibold leading-tight">${d.city} · ${d.theme}</h1>
-                <p class="text-xs sm:text-sm opacity-90 mt-2 leading-relaxed">${d.tagline}</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
-                <span class="px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-md border border-white/20 tabular-nums">打卡 ${doneDay}/${d.stops.length}</span>
-                <span class="px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-md border border-white/20 inline-flex items-center gap-1.5">${weatherIconSVG(w.icon, 14)} ${w.cond} ${w.low}°~${w.high}°</span>
+          <!-- Dynamic Day Cover / Stop Real Landmark Photo Hero -->
+          ${(() => {
+            const actStop = activeStopId ? d.stops.find(s => s.id === activeStopId) : null;
+            const actIdx = actStop ? d.stops.findIndex(s => s.id === actStop.id) : -1;
+            const actPhoto = actStop ? STOP_PHOTOS[actStop.id] : null;
+            const prevStop = actIdx > 0 ? d.stops[actIdx - 1] : null;
+            const nextStop = actIdx >= 0 && actIdx < d.stops.length - 1 ? d.stops[actIdx + 1] : null;
+            const pills = d.stops.map((s, i) => {
+              const isAct = activeStopId === s.id;
+              const shortLbl = (SHORT_MAP_LABELS[s.id] || s.name).slice(0, 6);
+              return `<button type="button" data-hero-stop="${s.id}" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${isAct ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">${i+1} ${escapeHtml(shortLbl)}</button>`;
+            }).join('');
+            return `
+            <div class="space-y-2.5">
+              <section id="day-hero-card" class="relative rounded-2xl overflow-hidden aspect-[16/10] sm:aspect-[16/7] max-h-[380px] w-full flex items-end border border-[var(--card-border)] bg-[var(--secondary)]">
+                ${actPhoto
+                  ? `<img src="${actPhoto.src}" alt="${escapeHtml(actPhoto.label)}" class="absolute inset-0 w-full h-full object-cover hero-photo-fade" />`
+                  : heroImgTag('d' + d.day, `${d.city} 封面`, 'absolute inset-0')}
+                <div class="absolute inset-0 ${actPhoto ? 'photo-scrim-clean' : 'hero-scrim'}"></div>
+
+                <!-- Top-right quick badge / prev-next photo switcher -->
+                <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+                  <div class="px-2.5 py-1 rounded-lg text-xs font-medium bg-black/55 text-white backdrop-blur-md border border-white/15">
+                    ${actPhoto ? `实景地标 · 第 ${actIdx+1}/${d.stops.length} 站 · ${actStop.time}` : `D${d.day}/8 · ${d.date}（${d.shortDate.split(' ')[1]}）`}
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${actPhoto ? `
+                      ${prevStop ? `<button type="button" data-hero-stop="${prevStop.id}" title="上一站实景" class="w-7 h-7 rounded-full bg-black/55 text-white border border-white/20 backdrop-blur-md text-xs flex items-center justify-center hover:bg-black/75">‹</button>` : ''}
+                      ${nextStop ? `<button type="button" data-hero-stop="${nextStop.id}" title="下一站实景" class="w-7 h-7 rounded-full bg-black/55 text-white border border-white/20 backdrop-blur-md text-xs flex items-center justify-center hover:bg-black/75">›</button>` : ''}
+                      <button type="button" data-hero-reset="1" class="px-2 py-1 rounded-lg text-xs bg-black/55 text-white border border-white/20 backdrop-blur-md hover:bg-black/75">封面</button>
+                    ` : `
+                      <span class="px-2.5 py-1 rounded-lg text-xs bg-black/55 text-white backdrop-blur-md border border-white/15 inline-flex items-center gap-1">${weatherIconSVG(w.icon, 13)} ${w.low}°~${w.high}°</span>
+                    `}
+                  </div>
+                </div>
+
+                <!-- Bottom caption -->
+                <div class="relative z-10 p-4 sm:p-6 w-full text-white flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                  ${actPhoto ? `
+                    <div class="min-w-0">
+                      <h1 class="font-serif-editorial text-lg sm:text-2xl font-semibold leading-tight truncate">${actIdx+1}. ${escapeHtml(actStop.name)}</h1>
+                      <div class="text-xs opacity-90 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                        <span>${escapeHtml(actPhoto.label)}</span>
+                        <a href="${actPhoto.wikiUrl}" target="_blank" rel="noopener noreferrer" class="underline opacity-80 hover:opacity-100">实景来源 Wikimedia ↗</a>
+                      </div>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=${actStop.lat},${actStop.lng}" target="_blank" rel="noopener noreferrer" class="self-start sm:self-end shrink-0 px-3 py-1.5 rounded-lg bg-white/90 text-neutral-900 text-xs font-semibold hover:bg-white">导航至此 ↗</a>
+                  ` : `
+                    <div class="max-w-2xl min-w-0">
+                      <h1 class="font-serif-editorial text-xl sm:text-3xl font-semibold leading-tight">${d.city} · ${d.theme}</h1>
+                      <p class="text-xs sm:text-sm opacity-90 mt-1.5 leading-snug line-clamp-2">${d.tagline}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
+                      <span class="px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-md border border-white/20 tabular-nums">打卡 ${doneDay}/${d.stops.length}</span>
+                    </div>
+                  `}
+                </div>
+              </section>
+
+              <!-- One-tap Stop Real Photo Switcher Bar -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" data-hero-reset="1" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${!activeStopId ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">封面</button>
+                ${pills}
               </div>
             </div>
-          </section>
+            `;
+          })()}
 
           <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="surface-card p-3.5 sm:p-4">
@@ -2154,10 +2435,29 @@
         showToast(state.disabledOptional[id] ? '已从预算扣除该可选体验' : '已重新加入预算');
         render();
       }));
+      document.querySelectorAll('[data-hero-stop]').forEach(btn => btn.addEventListener('click', () => {
+        activeStopId = btn.dataset.heroStop;
+        render();
+      }));
+      document.querySelectorAll('[data-hero-reset]').forEach(btn => btn.addEventListener('click', () => {
+        activeStopId = null;
+        render();
+      }));
+      document.querySelectorAll('[data-view-photo]').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        activeStopId = btn.dataset.viewPhoto;
+        render();
+        const hc = document.getElementById('day-hero-card');
+        if (hc) hc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
       document.querySelectorAll('[data-stop-card]').forEach(card => card.addEventListener('click', e => {
         if (e.target.closest('button, a')) return;
         activeStopId = card.dataset.stopCard;
         render();
+        if (window.innerWidth < 1024) {
+          const hc = document.getElementById('day-hero-card');
+          if (hc) hc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }));
       document.querySelectorAll('[data-focus-stop]').forEach(btn => btn.addEventListener('click', e => {
         e.stopPropagation();
